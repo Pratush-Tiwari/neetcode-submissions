@@ -1,0 +1,34 @@
+/**
+ * Definition for a binary tree node.
+ * struct TreeNode {
+ *     int val;
+ *     TreeNode *left;
+ *     TreeNode *right;
+ *     TreeNode() : val(0), left(nullptr), right(nullptr) {}
+ *     TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}
+ *     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}
+ * };
+ */
+
+class Solution {
+public:
+    void height(TreeNode* root, int& maxi, int level){
+        if(root==nullptr) return;
+        maxi=max(maxi, level+1);
+        height(root->left, maxi, level+1);
+        height(root->right, maxi, level+1);
+    }
+    void rec(TreeNode* root, vector<vector<int>>& ans, int level){
+        if(root==nullptr) return;
+        ans[level-1].push_back(root->val);
+        rec(root->left, ans, level+1);
+        rec(root->right, ans, level+1);
+    }
+    vector<vector<int>> levelOrder(TreeNode* root) {
+        int maxi=0;
+        height(root, maxi, 0);
+        vector<vector<int>> ans(maxi);
+        rec(root, ans, 1);
+        return ans;
+    }
+};
